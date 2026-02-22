@@ -1,0 +1,397 @@
+/* ================= RESET ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #05060c;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* ================= WEBGL BACKGROUND ================= */
+
+#webgl {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Subtle cinematic dark overlay */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(0,0,0,0.2), rgba(0,0,0,0.6));
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 50px;
+    z-index: 10;
+    transition: all 0.4s ease;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(8px);
+}
+
+    .navbar.scrolled {
+        padding: 12px 50px;
+        background: rgba(0, 0, 0, 0.6);
+    }
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-weight: 600;
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: white;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+    .nav-link:hover {
+        color: #8aa0ff;
+        text-shadow: 0 0 10px rgba(138,160,255,0.6);
+    }
+
+    /* Animated underline */
+    .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -6px;
+        left: 0;
+        width: 0%;
+        height: 1px;
+        background: #8aa0ff;
+        transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+        width: 100%;
+    }
+
+/* ================= HERO SECTION ================= */
+
+.hero {
+    position: relative;
+    z-index: 2;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 900px;
+}
+
+    .hero-content h1 {
+        font-size: 4rem;
+        letter-spacing: 8px;
+        font-weight: 600;
+        text-shadow: 0 0 10px rgba(255,255,255,0.6), 0 0 30px rgba(111,134,255,0.6), 0 0 60px rgba(111,134,255,0.4);
+        animation: fadeInTitle 2s ease forwards;
+    }
+
+    .hero-content p {
+        margin-top: 20px;
+        font-size: 1.1rem;
+        opacity: 0.8;
+        text-shadow: 0 0 15px rgba(255,255,255,0.4);
+        animation: fadeInTitle 3s ease forwards;
+    }
+
+/* ================= PAGE CONTENT ================= */
+
+.page-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1100px;
+    margin: 150px auto;
+    padding: 0 30px;
+    line-height: 1.8;
+}
+
+    .page-content h2 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+        letter-spacing: 2px;
+    }
+
+    .page-content p {
+        margin-bottom: 20px;
+        opacity: 0.9;
+    }
+
+/* ================= TIMELINE SECTION ================= */
+
+.timeline {
+    position: relative;
+    margin: 100px auto;
+    padding: 40px 0;
+}
+
+.timeline-item {
+    margin-bottom: 80px;
+}
+
+    .timeline-item h3 {
+        font-size: 1.4rem;
+        margin-bottom: 10px;
+        color: #8aa0ff;
+    }
+
+    .timeline-item p {
+        opacity: 0.85;
+    }
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes fadeInTitle {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .hero-content h1 {
+        font-size: 2.5rem;
+        letter-spacing: 4px;
+    }
+
+    .page-content {
+        margin: 120px auto;
+    }
+}
+
+.page-content {
+    position: relative;
+    z-index: 5;
+    max-width: 1000px;
+    margin: 150px auto;
+    padding: 40px;
+    background: rgba(5, 6, 12, 0.75);
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.6);
+}
+
+    .page-content h2 {
+        font-size: 2.2rem;
+        margin-bottom: 25px;
+        letter-spacing: 2px;
+        text-shadow: 0 0 20px rgba(138,160,255,0.6);
+    }
+
+    .page-content p {
+        font-size: 1.1rem;
+        line-height: 1.9;
+        opacity: 0.95;
+    }
+
+/* ================= TIMELINE ================= */
+
+.timeline {
+    position: relative;
+    margin: 100px 0;
+    padding-left: 60px;
+}
+
+    .timeline::before {
+        content: "";
+        position: absolute;
+        left: 25px;
+        top: 0;
+        width: 2px;
+        height: 100%;
+        background: rgba(138,160,255,0.3);
+    }
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 80px;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.6s ease;
+}
+
+    .timeline-item.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+.timeline-dot {
+    position: absolute;
+    left: -38px;
+    top: 10px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #8aa0ff;
+    box-shadow: 0 0 15px rgba(138,160,255,0.8);
+    transition: all 0.3s ease;
+}
+
+.timeline-item.active .timeline-dot {
+    transform: scale(1.4);
+    background: white;
+}
+
+.timeline-content h3 {
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+    color: #8aa0ff;
+}
+
+.timeline-content p {
+    opacity: 0.9;
+}
+
+.academic-section {
+    max-width: 1000px;
+    margin: 100px auto;
+    padding: 0 40px;
+}
+
+    .academic-section h2 {
+        font-size: 2rem;
+        margin-bottom: 25px;
+        letter-spacing: 2px;
+        color: #8aa0ff;
+    }
+
+    .academic-section p {
+        line-height: 1.9;
+        margin-bottom: 20px;
+        opacity: 0.9;
+    }
+
+.timeline-academic {
+    max-width: 900px;
+    margin: 100px auto;
+}
+
+    .timeline-academic .timeline-item {
+        margin-bottom: 40px;
+        padding-left: 20px;
+        border-left: 2px solid rgba(138,160,255,0.4);
+    }
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #8aa0ff;
+    border-radius: 4px;
+}
+
+#loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #05060c;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 1s ease;
+}
+
+.loader-text {
+    font-size: 2rem;
+    letter-spacing: 6px;
+    opacity: 0;
+    animation: fadeLoader 2s forwards;
+}
+
+@keyframes fadeLoader {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Safari blur support */
+.page-content {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* Responsive mobile */
+@media (max-width: 768px) {
+
+    .hero-content h1 {
+        font-size: 2.2rem;
+        letter-spacing: 3px;
+    }
+
+    .page-content {
+        padding: 20px;
+        margin: 120px auto;
+    }
+
+    .timeline-alt .timeline-item {
+        width: 100%;
+        left: 0 !important;
+        text-align: left !important;
+    }
+}

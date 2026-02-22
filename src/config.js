@@ -1,0 +1,6 @@
+export const CONFIG = {
+    PARTICLES_DESKTOP: 9000,
+    PARTICLES_MOBILE: 5000,
+    BLOOM_DESKTOP: 1.4,
+    BLOOM_MOBILE: 0.8
+};

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IstoriaRomaniei.ro</title>
+</head>
+
+<body class="home">
+    <div id="loader">
+        <div class="loader-text">ISTORIA ROMÂNIEI</div>
+    </div>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">IstoriaRomaniei.ro</div>
+
+            <div class="nav-links">
+                <a href="/antichitate.html" class="nav-link">Antichitate</a>
+                <a href="/medieval.html" class="nav-link">Ev Mediu</a>
+                <a href="/modern.html" class="nav-link">Modern</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= HERO / 3D CANVAS ================= -->
+    <div class="hero">
+
+        <!-- WebGL Timeline Canvas -->
+        <canvas id="webgl"></canvas>
+        <div class="overlay"></div>
+
+        <!-- Text peste 3D -->
+        <div class="hero-content">
+            <h1>ISTORIA ROMÂNIEI</h1>
+            <p>O experiență prin timp</p>
+        </div>
+
+    </div>
+
+    <!-- ================= SCROLL SPACE (important) ================= -->
+    <div style="height: 2500px;"></div>
+
+    <!-- ================= MAIN SCRIPT ================= -->
+    <script type="module" src="/src/main.js"></script>
+
+</body>
+</html>
